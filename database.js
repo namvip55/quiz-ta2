@@ -2497,7 +2497,7 @@ window.DEFAULT_DATA = {
     },
     {
       "id": "de-moi-dien-tu-120-cau",
-      "title": "ĐỌC B1 - 10 BÀI ĐIỀN TỪ (120 CÂU)",
+      "title": "Bài nghe",
       "durationMinutes": 90,
       "passingScore": 60,
       "randomize": false,
@@ -6104,7 +6104,7 @@ window.DEFAULT_DATA = {
         }
       ],
       "createdAt": "2026-11-20T00:15:00.000Z",
-      "updatedAt": "2026-11-19T17:17:27.429Z"
+      "updatedAt": "2026-12-12T14:00:00.000Z"
     }
   ],
   "settings": {

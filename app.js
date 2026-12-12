@@ -589,6 +589,7 @@ function saveExam() {
   const index = exams.findIndex(exam => exam.id === data.id);
   if (index < 0) exams.unshift(data); else exams[index] = data;
   saveData();
+  if (typeof saveExamToSupabase === 'function') saveExamToSupabase(data);
   if (index < 0) {
     clearForm();
     switchTab('create');
@@ -1286,7 +1287,7 @@ async function loadFromLocalDatabase() {
     database.close();
 
     const defaultExams = (window.DEFAULT_DATA && Array.isArray(window.DEFAULT_DATA.exams)) ? window.DEFAULT_DATA.exams : [];
-    const CURRENT_DATA_VERSION = '20261120_v3';
+    const CURRENT_DATA_VERSION = '20261212_v4';
     const storedVersion = localStorage.getItem('quizflow_data_version');
 
     if (storedVersion !== CURRENT_DATA_VERSION && defaultExams.length) {
