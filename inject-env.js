@@ -17,11 +17,17 @@ if (url && anonKey) {
   console.log('✓ [Vercel Build] Đã tự động chèn SUPABASE_URL và SUPABASE_ANON_KEY từ Environment Variables.');
 }
 
-// 2. Inject Access Code if set in env
+// 2. Inject Access Code(s) if set in env (comma-separated)
 if (accessCode) {
   const appPath = path.join(__dirname, 'app.js');
   let appContent = fs.readFileSync(appPath, 'utf8');
-  appContent = appContent.replace(/const ACCESS_CODE = '.*?';/, `const ACCESS_CODE = '${accessCode}';`);
-  fs.writeFileSync(appPath, appContent, 'utf8');
-  console.log('✓ [Vercel Build] Đã tự động cập nhật ACCESS_CODE từ Environment Variables.');
+  const codes = accessCode.split(',').map(c => c.trim()).filter(Boolean);
+  if (codes.length) {
+    appContent = appContent.replace(
+      /const ACCESS_CODES = \[[\s\S]*?\];/,
+      `const ACCESS_CODES = ${JSON.stringify(codes, null, 2)};`
+    );
+    fs.writeFileSync(appPath, appContent, 'utf8');
+    console.log('✓ [Vercel Build] Đã tự động cập nhật ACCESS_CODES từ Environment Variables.');
+  }
 }

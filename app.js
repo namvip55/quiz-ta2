@@ -30,11 +30,21 @@ let directFillActiveIndex = 0;
 let directFillPending = '';
 let directFillWrongIndex = -1;
 
-const ACCESS_CODE = 'khachhangMinhPhuong';
+const ACCESS_CODES = [
+  'khachhangMinhPhuong',
+  'khachhangOnThiB1'
+];
 const ACCESS_STORAGE_KEY = 'quiz_access_authenticated';
 
+function findMatchingAccessCode(input) {
+  const normalized = String(input || '').trim().toLowerCase();
+  if (!normalized) return null;
+  return ACCESS_CODES.find(code => code.toLowerCase() === normalized) || null;
+}
+
 function initAuth() {
-  const isAuthed = localStorage.getItem(ACCESS_STORAGE_KEY) === ACCESS_CODE;
+  const savedCode = localStorage.getItem(ACCESS_STORAGE_KEY);
+  const isAuthed = Boolean(findMatchingAccessCode(savedCode));
   const loginGate = $('login-gate');
   const loginForm = $('login-form');
   const loginInput = $('access-code-input');
@@ -54,9 +64,9 @@ function initAuth() {
 
   loginForm?.addEventListener('submit', event => {
     event.preventDefault();
-    const typed = (loginInput.value || '').trim();
-    if (typed.toLowerCase() === ACCESS_CODE.toLowerCase()) {
-      localStorage.setItem(ACCESS_STORAGE_KEY, ACCESS_CODE);
+    const matchedCode = findMatchingAccessCode(loginInput.value);
+    if (matchedCode) {
+      localStorage.setItem(ACCESS_STORAGE_KEY, matchedCode);
       loginGate.classList.add('hidden');
       document.body.classList.remove('locked');
       loginError?.classList.add('hidden');
